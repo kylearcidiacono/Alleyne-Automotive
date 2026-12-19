@@ -18,4 +18,4 @@ Before launch, confirm registered office, deposit and distance-sale practices, c
 
 ## Before deployment
 
-The build excludes about.html and testimonials.html while their content is pending; remove the exclusion only after client approval. The enquiry Worker uses the ENQUIRY_RATE_LIMIT binding (5 requests per IP per 60 seconds, per Cloudflare location); confirm its namespace does not collide with another binding in this account. Confirm Turnstile and the email provider work with the site's CSP and the final hostname. Review real email delivery, rate limiting, security headers and Cloudflare error monitoring after deployment.
+The build includes the owner-supplied About page. It excludes testimonials.html while testimonial content is pending. The enquiry Worker uses the ENQUIRY_RATE_LIMIT binding (5 requests per IP per 60 seconds, per Cloudflare location); confirm its namespace does not collide with another binding in this account. Confirm Turnstile and the email provider work with the site's CSP and the final hostname. Review real email delivery, rate limiting, security headers and Cloudflare error monitoring after deployment.

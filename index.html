@@ -36,17 +36,155 @@
     <a href="brands.html" style="--i:4">Brands</a>
     <a href="viewings-and-delivery.html" style="--i:5">Viewings</a>
     <a href="faq.html" style="--i:6">FAQ</a>
-    <a class="cta" href="contact.html" style="--i:7">Enquire</a>
+    <a class="about-link" href="about.html" style="--i:7">About Us</a>
+    <a class="cta" href="contact.html" style="--i:8">Enquire</a>
   </nav>
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero home-hero">
   <video autoplay muted loop playsinline preload="auto" poster="media/poster.jpg" aria-hidden="true"><source src="media/hero.mp4" type="video/mp4"></video>
   <div class="hero-text">
     <h1>From your first car to your dream car.</h1>
     <p class="lead">Vehicle sourcing, buying, selling and part exchange. Specialists in BMW, Audi and Volkswagen, with sourcing available across all makes and models.</p>
-    <a class="btn" href="contact.html"><span>Tell us what you're looking for</span><i aria-hidden="true">&#8599;</i></a>
+    <a class="btn" href="#home-enquiry"><span>Tell us what you're looking for</span><i aria-hidden="true">&#8599;</i></a>
+  </div>
+</section>
+<section id="home-enquiry" class="home-enquiry" aria-labelledby="enquiry-heading">
+  <div class="enquiry-panel">
+    <h2 id="enquiry-heading" class="enquiry-reader-label">Vehicle enquiry form</h2>
+    <p class="enquiry-progress" id="enquiry-progress" aria-live="polite"></p>
+    <form id="enquiry-form" data-guided action="/api/enquiry" method="post">
+      <fieldset class="enquiry-step">
+        <legend>What&#8217;s the make and model?</legend>
+        <div class="enquiry-contact-fields">
+          <div class="enquiry-field">
+            <label for="make">Make</label>
+            <input id="make" name="make" placeholder="e.g. BMW" maxlength="80" pattern=".*\S.*" required>
+          </div>
+          <div class="enquiry-field">
+            <label for="model">Model</label>
+            <input id="model" name="model" placeholder="e.g. 330i" maxlength="80" pattern=".*\S.*" required>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="enquiry-step" hidden>
+        <legend>Are you buying, selling or part exchanging?</legend>
+        <div class="enquiry-field">
+          <label for="intent">Enquiry type</label>
+          <select id="intent" name="intent" required>
+            <option value="" selected disabled>Select enquiry type</option>
+            <option>Buy or source a car</option>
+            <option>Sell my car</option>
+            <option>Part exchange my car</option>
+          </select>
+        </div>
+      </fieldset>
+      <fieldset class="enquiry-step" hidden>
+        <legend>What year is the car?</legend>
+        <div class="enquiry-field">
+          <label for="year">Year</label>
+          <select id="year" name="year" required>
+            <option value="" selected disabled>Select year</option>
+            <option data-unspecified>No preference</option>
+          </select>
+        </div>
+      </fieldset>
+      <fieldset class="enquiry-step" hidden>
+        <legend>Manual or automatic?</legend>
+        <div class="enquiry-field">
+          <label for="transmission">Transmission</label>
+          <select id="transmission" name="transmission" required>
+            <option value="" selected disabled>Select transmission</option>
+            <option>Manual</option>
+            <option>Automatic</option>
+            <option data-unspecified>No preference</option>
+          </select>
+        </div>
+      </fieldset>
+      <fieldset class="enquiry-step" hidden>
+        <legend>What fuel does it use?</legend>
+        <div class="enquiry-field">
+          <label for="fuel">Fuel type</label>
+          <select id="fuel" name="fuel" required>
+            <option value="" selected disabled>Select fuel type</option>
+            <option>Petrol</option>
+            <option>Diesel</option>
+            <option>Hybrid</option>
+            <option>Electric</option>
+            <option>Other</option>
+            <option data-unspecified>No preference</option>
+          </select>
+        </div>
+      </fieldset>
+      <fieldset class="enquiry-step" hidden>
+        <legend>What engine size?</legend>
+        <div class="enquiry-field">
+          <label for="engine">Engine size</label>
+          <input id="engine" name="engine" placeholder="e.g. 2.0 L or 1998 cc" maxlength="40" pattern=".*\S.*" required>
+          <small>For an electric car, enter &ldquo;Not applicable&rdquo;.</small>
+          <button type="button" class="enquiry-unspecified" data-answer-for="engine">No preference</button>
+        </div>
+      </fieldset>
+      <fieldset class="enquiry-step" hidden>
+        <legend>What colour?</legend>
+        <div class="enquiry-field">
+          <label for="colour">Colour</label>
+          <input id="colour" name="colour" placeholder="e.g. Alpine White" maxlength="80" pattern=".*\S.*" required>
+          <button type="button" class="enquiry-unspecified" data-answer-for="colour">No preference</button>
+        </div>
+      </fieldset>
+      <fieldset class="enquiry-step" hidden>
+        <legend>What&#8217;s your name?</legend>
+        <div class="enquiry-field">
+          <label class="enquiry-reader-label" for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" placeholder="Your name" maxlength="100" required>
+        </div>
+      </fieldset>
+      <fieldset class="enquiry-step" hidden>
+        <legend>How should we reply?</legend>
+        <div class="enquiry-contact-fields">
+          <div class="enquiry-field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="enquiry-field">
+            <label for="contact-preference">Preferred reply</label>
+            <select id="contact-preference" name="contact_preference" required>
+              <option value="email">Email</option>
+              <option value="phone">Phone</option>
+            </select>
+          </div>
+          <div class="enquiry-field">
+            <label for="phone">Phone <span class="phone-required" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" aria-describedby="phone-hint" type="tel" autocomplete="tel" maxlength="40">
+            <small id="phone-hint">Only required for a phone reply.</small>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset class="enquiry-step" hidden>
+        <legend>How would you like to send it?</legend>
+        <div id="turnstile" aria-label="Spam protection for email enquiries"></div>
+        <div class="enquiry-actions">
+          <button class="btn" type="submit" name="channel" value="email">Send by email</button>
+          <button class="btn whatsapp-btn" type="submit" name="channel" value="whatsapp"><svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12.04 2C6.55 2 2.08 6.45 2.08 11.94c0 1.75.46 3.45 1.33 4.96L2 22l5.23-1.37a9.92 9.92 0 0 0 4.8 1.22h.01c5.48 0 9.95-4.46 9.96-9.94A9.9 9.9 0 0 0 19.08 4.9 9.9 9.9 0 0 0 12.04 2Zm0 18.17a8.22 8.22 0 0 1-4.19-1.15l-.3-.17-3.1.81.83-3.02-.2-.31a8.2 8.2 0 0 1-1.25-4.39c0-4.53 3.68-8.21 8.22-8.21a8.17 8.17 0 0 1 5.82 2.41 8.17 8.17 0 0 1 2.4 5.81c0 4.53-3.69 8.22-8.23 8.22Zm4.5-6.15c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.57.13-.17.24-.64.8-.79.96-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.24a7.5 7.5 0 0 1-1.38-1.72c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.16 1.75 2.68 4.25 3.76.6.26 1.06.41 1.42.53.59.18 1.12.16 1.54.1.47-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.11-.23-.17-.48-.29Z"/></svg><span>Continue to WhatsApp</span></button>
+        </div>
+        <p id="form-status" role="status"></p>
+        <p class="enquiry-privacy">WhatsApp opens a draft for you to review. <a href="privacy.html">Privacy notice</a>. <a href="contact.html">Contact details</a>.</p>
+      </fieldset>
+      <div class="enquiry-navigation">
+        <button class="btn" type="button" id="enquiry-back" hidden>Back</button>
+        <button class="btn" type="button" id="enquiry-next">Next <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </form>
+    <noscript><style>#enquiry-form,.enquiry-progress{display:none}</style><p><a href="contact.html">Open the enquiry page for contact details.</a></p></noscript>
+  </div>
+</section>
+<section id="about" class="block home-about" aria-labelledby="home-about-heading">
+  <h2 id="home-about-heading">The story behind Alleyne Automotive</h2>
+  <div>
+    <p>Alleyne Automotive grew out of the owner&#8217;s passion for buying, selling and modifying cars. After more than a decade, the people and stories behind the cars are still what make it personal.</p>
+    <a class="btn" href="about.html"><span>Read our story</span><i aria-hidden="true">&rarr;</i></a>
   </div>
 </section>
 <section class="stage">
@@ -154,5 +292,6 @@
 </footer>
 
 <script src="main.js"></script>
+<script type="module" src="enquiry.js"></script>
 </body>
 </html>
