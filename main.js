@@ -54,8 +54,6 @@ if (videos.length) {
   videos.forEach(video => {
     video.removeAttribute('autoplay');
     video.pause();
-    // Keep decorative motion brief now that there is no manual playback control.
-    video.addEventListener('playing', () => window.setTimeout(() => video.pause(), 4800), { once: true });
     observer.observe(video);
   });
 
